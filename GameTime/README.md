@@ -1,0 +1,41 @@
+# GameTime
+
+Levels the Game Time badge. BadgePulse opens it from the **Game Time** menu entry. It has two modes: the **Endpoint run** (recommended) and **Stand-ins**. Discord counts at most 24 hours of Game Time a day on its own servers, and nothing in this tool can lift that.
+
+Files, keep them in one folder next to `BadgePulse.py` and the `lib/` folder:
+
+- `GameTime.py` the Game Time menu, the Endpoint run and the daily task. It also runs on its own
+- `StandIns.py` the Stand-ins mode
+
+Created while it runs:
+
+- `gametime_auto.json` progress of the Endpoint run, for each account used on this install
+- `gametime_auto.lock` keeps two Endpoint runs from overlapping
+
+## Endpoint run
+
+Sends 0.472 hours of play for each title of the detectable games catalog, one title after another, up to 24 hours a day (50 titles). It needs no Discord app, also not on a phone. **Manual** runs today's batch now, **Auto** sets up a daily task (Windows Task Scheduler, or cron on a Linux desktop).
+
+To run it without the menu, start it from the BadgePulse folder with the Python that runs BadgePulse. On Linux, macOS and Android:
+
+```
+.venv/bin/python GameTime/GameTime.py --run
+```
+
+On Windows: `py -3 GameTime\GameTime.py --run` (or `python` instead of `py -3`). `--install`, `--remove` and `--status` handle the daily task, `--at HH:MM` sets its time. All options and exit codes: [Without the menu](../README.md#without-the-menu).
+
+## Stand-ins
+
+Runs real stand-in games on the Discord desktop app of the same computer, so Discord sees you playing them. It does not work on a phone (Termux), use the Endpoint run there.
+
+## Guides
+
+- Both modes, the daily task and the progress per account: [Game Time](../README.md#game-time)
+- Step by step: [Windows](../docs/windows.md#game-time), [Linux](../docs/linux.md#game-time), [macOS](../docs/macos.md#game-time), [Android](../docs/android.md#game-time)
+- Problems: [Game Time says missing](../docs/troubleshooting.md#game-time-says-missing), [Stand-ins on a phone](../docs/troubleshooting.md#stand-ins-on-a-phone)
+
+## Notes
+
+- Badge progress usually syncs within 24 to 48 hours.
+- **Level up all** in BadgePulse does not include Game Time, run it from its own menu.
+- Sending playtime that was not played violates Discord's Terms of Service. Use a throwaway account. See the [disclaimer](../README.md#disclaimer) in the main README.
